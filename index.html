@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prasita Samal | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --purple: #8064d8;
+  --light: #f0ebff;
+  --dark: #29243b;
+  --muted: #777187;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #fbfaff;
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  background: rgba(251,250,255,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #eee9f5;
+  z-index: 100;
+}
+
+nav {
+  height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  font-family: Manrope, sans-serif;
+}
+
+.logo span { color: var(--purple); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover { color: var(--purple); }
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 60px 0;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--light);
+  color: var(--purple);
+  padding: 9px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hero h1 {
+  font-family: Manrope, sans-serif;
+  font-size: 70px;
+  line-height: 1.15;
+  margin: 20px 0;
+  letter-spacing: -3px;
+}
+
+.hero h1 span,
+.section-title span {
+  color: var(--purple);
+}
+
+.hero h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 500px;
+  margin-bottom: 25px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 20px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.primary {
+  background: var(--purple);
+  color: white;
+}
+
+.secondary {
+  border: 1px solid #ddd5ef;
+  color: var(--dark);
+  background: white;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+.social {
+  display: flex;
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.social a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* PROFILE */
+
+.profile-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 400px;
+}
+
+.profile-card {
+  background: white;
+  padding: 25px;
+  width: 290px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(80,60,140,.13);
+  transform: rotate(2deg);
+}
+
+.profile-img {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--light);
+  border: 7px solid #f5f1ff;
+  margin: 20px auto;
+  display: block;
+}
+
+.profile-card h2 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.profile-card p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.profile-tag {
+  display: inline-block;
+  background: var(--light);
+  color: var(--purple);
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 10px;
+  margin-top: 15px;
+}
+
+.float {
+  position: absolute;
+  background: white;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px #47377020;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.float.one { top: 50px; left: 0; }
+.float.two { bottom: 50px; right: 0; }
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 90px 0;
+}
+
+.about {
+  background: white;
+}
+
+.section-label {
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-family: Manrope, sans-serif;
+  font-size: 43px;
+  line-height: 1.2;
+  margin-bottom: 25px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+}
+
+.about-content p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.education {
+  background: #f9f7ff;
+  border: 1px solid #eee9f5;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 25px;
+}
+
+.education h3 { font-size: 15px; }
+.education p { font-size: 12px; margin: 5px 0 0; }
+
+/* SKILLS */
+
+.skills {
+  background: #f8f6ff;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.skill {
+  background: white;
+  border: 1px solid #eee9f5;
+  border-radius: 13px;
+  padding: 25px;
+  text-align: center;
+  transition: .3s;
+}
+
+.skill:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #8064d820;
+}
+
+.skill h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.skill p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* PROJECTS */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.project {
+  background: white;
+  border: 1px solid #eee9f5;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.project:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px #8064d820;
+}
+
+.project-art {
+  height: 170px;
+  background: linear-gradient(135deg,#f0ebff,#e5e1ff);
+  display: grid;
+  place-items: center;
+  color: var(--purple);
+  font-size: 35px;
+  font-weight: 800;
+}
+
+.project:nth-child(2) .project-art {
+  background: linear-gradient(135deg,#fff0f2,#fce2e9);
+  color: #d45f7c;
+}
+
+.project-content {
+  padding: 23px;
+}
+
+.project-content h3 {
+  font-family: Manrope, sans-serif;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.project-content p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* JOURNEY */
+
+.journey {
+  background: #f8f6ff;
+}
+
+.journey-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+}
+
+.journey-item {
+  border-left: 2px solid #ded5f4;
+  padding: 0 0 25px 18px;
+  margin-top: 20px;
+}
+
+.journey-item small {
+  color: var(--purple);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.journey-item h3 {
+  font-size: 15px;
+  margin: 5px 0;
+}
+
+.journey-item p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* CONTACT */
+
+.contact {
+  background: linear-gradient(120deg,#7257c7,#9278df);
+  color: white;
+  text-align: center;
+  border-radius: 20px;
+  padding: 65px 25px;
+}
+
+.contact h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 42px;
+  margin: 15px 0;
+}
+
+.contact p {
+  color: #eee9ff;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.contact .btn {
+  background: white;
+  color: var(--purple);
+}
+
+.contact a.email {
+  display: block;
+  margin-top: 20px;
+  color: white;
+  font-size: 13px;
+}
+
+footer {
+  padding: 25px 0;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width:750px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 50px 0;
+  }
+
+  .hero h1 { font-size: 55px; }
+
+  .about-grid,
+  .journey-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-area {
+    min-height: 350px;
+  }
+
+  .nav-links {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a { font-size: 11px; }
+}
+
+@media(max-width:450px) {
+  .container { width: 92%; }
+
+  nav {
+    height: auto;
+    padding: 15px 0;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero h1 { font-size: 47px; }
+
+  .section-title { font-size: 34px; }
+
+  .contact h2 { font-size: 32px; }
+
+  footer { flex-direction: column; }
+}
+/* Hero section layout */
+.hero.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-image {
+    flex: 0 0 280px;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-pic {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #c8a2e8;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+}
+
+@media (max-width: 768px) {
+    .hero.container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <div class="logo">prasita<span>.</span></div>
+
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME SECTION -->
+
+<section class="hero container" id="home">
+
+  <div>
+    <div class="badge">✦ OPEN TO LEARNING & OPPORTUNITIES</div>
+
+    <p style="margin-top:30px;color:#777187">Hello, I'm</p>
+    <img src="./profile.jpeg" alt="Prasita Samal" class="profile-pic">
+    <h1>Prasita <span>Samal.</span></h1>
+
+    <h2>Data Science Student | Aspiring AI/ML Engineer</h2>
+
+    <p>
+      I'm a second-year Data Science student passionate about
+      AI/ML, problem-solving and building technology for
+      real-world challenges.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn primary">Explore My Work ↗</a>
+      <a href="#contact" class="btn secondary">Get In Touch</a>
+    </div>
+
+    <div class="social">
+      <a href="https://www.linkedin.com/in/prasita-samal-a4162a389"
+         target="_blank">LinkedIn ↗</a>
+
+      <a href="mailto:aavishprasita@gmail.com">Email ↗</a>
+    </div>
+  </div>
+
+  <div class="profile-area">
+
+    <div class="float one">⌘ Code with purpose</div>
+
+    <div class="profile-card">
+
+      <!-- Add your photo as profile.jpg -->
+
+      <img src="profile.jpg"
+           alt="Prasita Samal"
+           class="profile-img"
+           onerror="this.style.display='none';">
+
+      <h2>Prasita Samal</h2>
+
+      <p>B.E. Computer Science (Data Science)</p>
+
+      <span class="profile-tag">Curious Mind</span>
+      <span class="profile-tag">Building & Learning</span>
+
+    </div>
+
+    <div class="float two">✧ Exploring AI/ML</div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+
+  <div class="container about-grid">
+
+    <div>
+      <p class="section-label">01 / ABOUT ME</p>
+
+      <h2 class="section-title">
+        Curiosity Today.<br>
+        <span>Impact Tomorrow.</span>
+      </h2>
+    </div>
+
+    <div class="about-content">
+
+      <p style="font-size:18px;color:#494359;font-weight:700">
+        I'm a second-year Data Science student passionate about
+        AI/ML, problem-solving and building technology for
+        real-world challenges.
+      </p>
+
+      <p>
+        I enjoy exploring how technology can solve meaningful
+        problems, learning new tools, and turning ideas into
+        practical projects. I'm currently strengthening my
+        programming and development skills while discovering
+        more about data and intelligent systems.
+      </p>
+
+      <div class="education">
+        <h3>B.E. – Computer Science (Data Science)</h3>
+
+        <p>
+          Gopalan College of Engineering and Management
+        </p>
+
+        <p>2025 – 2029</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SKILLS SECTION -->
+
+<section class="skills" id="skills">
+
+  <div class="container">
+
+    <p class="section-label">02 / MY TOOLKIT</p>
+
+    <h2 class="section-title">
+      Skills I'm <span>Growing.</span>
+    </h2>
+
+    <div class="skill-grid">
+
+      <div class="skill">
+        <h3>Python</h3>
+        <p>Programming</p>
+      </div>
+
+      <div class="skill">
+        <h3>Java</h3>
+        <p>Programming</p>
+      </div>
+
+      <div class="skill">
+        <h3>C</h3>
+        <p>Programming</p>
+      </div>
+
+      <div class="skill">
+        <h3>HTML</h3>
+        <p>Web Development</p>
+      </div>
+
+      <div class="skill">
+        <h3>SQL</h3>
+        <p>Database Queries</p>
+      </div>
+
+      <div class="skill">
+        <h3>MySQL</h3>
+        <p>Database Management</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROJECTS SECTION -->
+
+<section id="projects">
+
+  <div class="container">
+
+    <p class="section-label">03 / SELECTED WORK</p>
+
+    <h2 class="section-title">
+      Ideas Into <span>Projects.</span>
+    </h2>
+
+    <div class="project-grid">
+
+      <div class="project">
+
+        <div class="project-art">
+          LEARN ↔ TEACH
+        </div>
+
+        <div class="project-content">
+
+          <h3>SkillSwap</h3>
+
+          <p>
+            A free peer-to-peer learning platform designed to
+            help people share knowledge, request help with
+            topics, and learn from one another.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="project">
+
+        <div class="project-art">
+          ♥
+        </div>
+
+        <div class="project-content">
+
+          <h3>RaktDaan</h3>
+
+          <p>
+            A blood donor and blood bank management system
+            focused on helping people find donors and access
+            blood-related information efficiently.
+          </p>
+
+        </div>
+
+      </div>
+
+<!-- PROJECT 3: AI FOOD PACKAGING -->
+<div class="project">
+    <div class="project-art">
+        <div>AI × FOOD × CLIMATE</div>
+    </div>
+    <div class="project-content">
+        <h3>AI-Based Food Packaging Recommendation</h3>
+        <p>
+            An intelligent system that uses AI and machine learning
+            to recommend suitable food packaging materials based
+            on food type, climate conditions and environmental factors.
+        </p>
+    </div>
+</div>
+
+<!-- PROJECT 4: RAINVISION -->
+<div class="project">
+    <div class="project-art">
+        <div>RAINVISION ☁</div>
+    </div>
+    <div class="project-content">
+        <h3>RainVision</h3>
+        <p>
+            An AI-based rainfall prediction project designed to
+            provide weather insights and support better planning
+            through data-driven predictions.
+        </p>
+    </div>
+</div>
+
+<!-- PROJECT 5: FOOD MANAGEMENT -->
+<div class="project">
+    <div class="project-art">
+        <div>FOOD SHARED ♡</div>
+    </div>
+    <div class="project-content">
+        <h3>FoodShared – Food Management System</h3>
+        <p>
+            A food-sharing platform connecting donors with NGOs
+            and organisations to redistribute surplus food and
+            reduce food wastage.
+        </p>
+    </div>
+</div>
+
+<!-- PROJECT 6: GOVERNMENT FORM ASSISTANT -->
+<div class="project">
+    <div class="project-art">
+        <div>VOICE × AI</div>
+    </div>
+    <div class="project-content">
+        <h3>Voice-First Government Form Assistant</h3>
+        <p>
+            A multilingual AI-powered assistant that helps citizens
+            understand government schemes, check eligibility,
+            prepare documents and navigate application forms.
+        </p>
+    </div>
+</div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- JOURNEY SECTION -->
+
+<section class="journey" id="journey">
+
+  <div class="container">
+
+    <p class="section-label">04 / EXPERIENCE & HIGHLIGHTS</p>
+
+    <h2 class="section-title">
+      Learning Beyond <span>The Classroom.</span>
+    </h2>
+
+    <div class="journey-grid">
+
+      <div>
+
+        <h3>Roles & Involvement</h3>
+
+        <div class="journey-item">
+          <small>LEADERSHIP</small>
+          <h3>Department Public Relations (PR)</h3>
+          <p>
+            Supporting communication and student engagement
+            within the department.
+          </p>
+        </div>
+
+        <div class="journey-item">
+          <small>STUDENT CLUBS</small>
+          <h3>TechEon & WINFINITY</h3>
+          <p>
+            Involved in departmental club activities
+            and event initiatives.
+          </p>
+        </div>
+
+        <div class="journey-item">
+          <small>WORKSHOP</small>
+          <h3>Excel Workshop Organiser & Presenter</h3>
+          <p>
+            Helped organise and present a workshop introducing
+            students to useful Excel functions.
+          </p>
+        </div>
+
+      </div>
+
+      <div>
+
+        <h3>Achievements & Activities</h3>
+
+        <div class="journey-item">
+          <small>HACKATHON</small>
+          <h3>GCEM-HACKS 5.0</h3>
+          <p>
+            Participated in a 24-hour National Level Hackathon,
+            collaborating on a real-world problem statement.
+          </p>
+        </div>
+
+        <div class="journey-item">
+          <small>CAMPUS ENGAGEMENT</small>
+          <h3>Workshops & Technical Events</h3>
+          <p>
+            Exploring opportunities to learn, collaborate,
+            organise and participate in college activities.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+
+  <div class="container">
+
+    <div class="contact">
+
+      <p class="section-label">05 / LET'S CONNECT</p>
+
+      <h2>
+        Have An Idea?<br>
+        Let's Make It Happen.
+      </h2>
+
+      <p>
+        I'm happy to connect with fellow learners, explore
+        opportunities, and talk about technology and ideas.
+      </p>
+
+      <a href="mailto:aavishprasita@gmail.com" class="btn">
+        Say Hello ↗
+      </a>
+
+      <a class="email" href="mailto:aavishprasita@gmail.com">
+        aavishprasita@gmail.com
+      </a>
+
+      <a class="email"
+         href="https://www.linkedin.com/in/prasita-samal-a4162a389"
+         target="_blank">
+        LinkedIn ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer class="container">
+
+  <strong>prasita<span style="color:#8064d8">.</span></strong>
+
+  <span>Designed & built with curiosity by Prasita Samal.</span>
+
+  <a href="#home">BACK TO TOP ↑</a>
+
+</footer>
+
+<script>
+  // Smooth scrolling for navigation links
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+    link.addEventListener('click', function(event) {
+
+      const target = document.querySelector(this.getAttribute('href'));
+
+      if (target) {
+        event.preventDefault();
+
+        target.scrollIntoView({
+          behavior: 'smooth'
+        });
+      }
+
+    });
+
+  });
+</script>
+
+</body>
+</html>
